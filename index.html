@@ -735,6 +735,27 @@
       color: var(--accent);
     }
 
+    /* two spotlit quotes side by side on wide screens */
+    .spotlight-pair {
+      display: grid;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .spotlight-pair .spotlight {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spotlight-pair .spotlight-foot { margin-top: auto; padding-top: 1.75rem; }
+
+    @media (min-width: 900px) {
+      .spotlight-pair { grid-template-columns: 1fr 1fr; }
+      .spotlight-pair .spotlight { padding: 4.5rem 1.75rem 2.5rem; }
+      .spotlight-pair .spotlight blockquote p { font-size: 1.1rem; }
+    }
+
     @media (max-width: 600px) {
       .spotlight { padding: 3.5rem 1.25rem 2rem; }
       .spotlight::before {
@@ -1055,6 +1076,7 @@
           </article>
         </div>
 
+        <div class="spotlight-pair">
         <figure class="spotlight">
           <blockquote>
             <p>&ldquo;Insufficient discovery is the single biggest problem for many presales teams, leading to wasted demos, unnecessary POCs, losses to competition, and No Decision outcomes. This tool improves discovery effectiveness and resulting demo readiness in a structured approach leveraging MEDDIC. It enables presales to quickly understand, <mark>&lsquo;Am I ready to demo?&rsquo;</mark></p>
@@ -1087,6 +1109,7 @@
             <a class="btn magnet spotlight-cta" href="meddic.html">See what Chris saw &rarr;</a>
           </div>
         </figure>
+        </div>
       </div>
     </section>
 
